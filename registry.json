@@ -1,0 +1,44 @@
+{
+  "endpoints": [
+    {
+      "ruta": "/resumir",
+      "descripcion": "Resume un texto en vinetas",
+      "prompt_template": "Resume el siguiente texto en 3-5 vinetas claras y accionables:\n\n{texto}",
+      "entrada": ["texto"],
+      "proveedores": ["gemini", "groq"],
+      "privado": false
+    },
+    {
+      "ruta": "/clasificar-cv",
+      "descripcion": "Evalua un CV contra una vacante (screening)",
+      "prompt_template": "Actua como reclutador senior. Evalua el CV frente a la vacante.\n\nVacante:\n{vacante}\n\nCV:\n{cv}\n\nDevuelve SOLO un JSON con: apto (si/no), puntaje (0-100), fortalezas (lista de 2), brechas (lista de 2) y recomendacion (una frase).",
+      "entrada": ["vacante", "cv"],
+      "proveedores": ["gemini", "groq"],
+      "privado": false
+    },
+    {
+      "ruta": "/extraer-datos-cv",
+      "descripcion": "Extrae datos estructurados de un CV (Data Integrity)",
+      "prompt_template": "Extrae del siguiente CV un JSON con: nombre, anios_experiencia, cargo_actual, habilidades (lista), educacion, ubicacion, idiomas (lista). Si un dato no aparece, pon null. Devuelve SOLO el JSON.\n\nCV:\n{cv}",
+      "entrada": ["cv"],
+      "proveedores": ["gemini", "groq"],
+      "privado": false
+    },
+    {
+      "ruta": "/preguntas-entrevista",
+      "descripcion": "Genera preguntas de entrevista por competencias",
+      "prompt_template": "A partir de esta vacante, genera 6 preguntas de entrevista por competencias. Para cada una entrega: pregunta, competencia_evaluada y que_buscar en una buena respuesta. Devuelve SOLO un JSON con una lista.\n\nVacante:\n{vacante}",
+      "entrada": ["vacante"],
+      "proveedores": ["gemini", "groq"],
+      "privado": false
+    },
+    {
+      "ruta": "/redactar-correo",
+      "descripcion": "Redacta un correo profesional (ES/EN)",
+      "prompt_template": "Redacta un correo profesional listo para enviar.\nContexto: {contexto}\nTono: {tono}\nIdioma: {idioma}\n\nDevuelve un JSON con: asunto y cuerpo.",
+      "entrada": ["contexto", "tono", "idioma"],
+      "proveedores": ["gemini", "groq"],
+      "privado": false
+    }
+  ]
+}
